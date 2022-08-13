@@ -1,3 +1,9 @@
+djangoのCSRF検証が入るので
+```
+axios.defaults.xsrfCookieName = 'csrftoken' 
+axios.defaults.xsrfHeaderName = "X-CSRFTOKEN" 
+```
+が必要になります。
 # 入力サンプル
 ```
 {
