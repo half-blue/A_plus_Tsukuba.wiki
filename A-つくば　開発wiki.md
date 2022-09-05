@@ -1,4 +1,3 @@
-# Wiki
 `Working software over comprehensive documentation`とはいえども、ドキュメントを侮るなかれ。
 
  - 忘れてしまいがちな珍しい操作などは手順書化しましょう
