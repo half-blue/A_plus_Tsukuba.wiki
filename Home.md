@@ -1,1 +1,18 @@
-Welcome to the A_plus_Tsukuba wiki!
+`Working software over comprehensive documentation`とはいえども、ドキュメントを侮るなかれ。
+
+ - 忘れてしまいがちな珍しい操作などは手順書化しましょう
+ - イレギュラーな対応があれば記録しておきましょう
+ - APIなどの定義書もここに記述しましょう
+
+誰でも編集できます。（既存項目の編集は慎重に。）
+
+# Index
+ - API定義
+   - [`GET /api/get_subthreads`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET--api%EF%BC%8Fget_subthreads-%E8%A6%AA%E3%83%AC%E3%82%B9%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8BAPI)
+   - [`GET /api/get_replies`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET--api--get_repilies-%E6%8C%87%E5%AE%9A%E3%81%95%E3%82%8C%E3%81%9F%E8%A6%AA%E3%83%AC%E3%82%B9%E3%81%AE%E5%AD%90%E3%83%AC%E3%82%B9%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B)
+   - [`GET /api/search_subjects`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET-api%EF%BC%8Fsearch_subjects-%E7%A7%91%E7%9B%AE%E5%90%8D%E3%81%A7%E6%A4%9C%E7%B4%A2%E3%82%92%E8%A1%8C%E3%81%86)
+   - [`POST /api/post_subthreads`](https://github.com/half-blue/A_plus_Tsukuba/wiki/POST-api%EF%BC%8Fpost_subthreads-%E3%82%B5%E3%83%96%E3%82%B9%E3%83%AC%E3%83%83%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90)
+   - [`POST /api/post_replies`](https://github.com/half-blue/A_plus_Tsukuba/wiki/POST-api%EF%BC%8Fpost_replies%E3%80%80%E8%BF%94%E4%BF%A1%E3%81%AE%E8%BF%BD%E5%8A%A0)
+ - ドキュメント
+ - デプロイ関係
+   - [djangoのデバッグモードをfalseにしてAzure Web Appにデプロイする方法](https://github.com/half-blue/A_plus_Tsukuba/wiki/django%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%83%A2%E3%83%BC%E3%83%89%E3%82%92false%E3%81%AB%E3%81%97%E3%81%A6Azure-Web-App%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
