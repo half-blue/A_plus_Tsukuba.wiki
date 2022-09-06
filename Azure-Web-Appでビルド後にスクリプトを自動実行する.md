@@ -1,4 +1,3 @@
-# POST_BUILD_COMMAND
 
 >Oryx と呼ばれる App Service のビルド システムでは、アプリの設定 SCM_DO_BUILD_DURING_DEPLOYMENT が 1 に設定されていると、アプリをデプロイする際に次のステップが実行されます。
 
