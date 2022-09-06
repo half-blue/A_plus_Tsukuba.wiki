@@ -18,10 +18,28 @@
  - `Vue@2`から`Vue@3`に移行します。
  - `vue.min.js`で動作できるようにします。
  - 通常の操作において、エラー・警告がでないコードにします。
- - 宣言的UIを心がけます。
- - `v:on`と`v-model`は併用しません。
+ - 宣言的UI(宣言的レンダリング)を心がけます。
+   - JS側でHTMLを変更するとHTMLを見ただけではどんな表示になるのかわからなくなります。`v-on`や`v-if`、`v-for`を活用し、`addEventListener()`やJSによるDOM操作を減らします。
+ - `var`ではなく`let/const`を使いましょう。
+   - `const`はいわいる定数とは異なり、「オブジェクト自身の再代入の禁止」を意味します。オブジェクトのフィールドなどは変更できます。
+ - `v-on`と`v-model`は併用しません。
+   - [これ](https://qiita.com/simezi9/items/c27d69f17d2d08722b3a)や[これ](https://qiita.com/JetNel0/items/8aa1de448a16eb0c5e42)を見るとなぜまずいかわかります。
  - cokkieの操作は[`js-cokkie`](https://github.com/js-cookie/js-cookie)を使うといいかもしれません。CDNで導入できると思います。
  - JavaScript標準の関数構文(`function`)を利用し関数を定義する場合、名前空間の利用を検討してください。
+```JavaScript
+//名前空間の例
+const HOGEAPP = {}
+
+HOGEAPP.piyo = function(n) {
+    //n回"piyo"と表示する
+    for (let i = 0; i < n; i++) {
+        console.log("piyo!");
+    }
+}
+
+//HOGEAPPという名前空間を用いることで、グローバル空間にpiyoという名前を定義せずに済む。
+HOGEAPP.piyo(4);
+```
  
 ## バックエンド
 バックエンドはそもそもコード量が少ない(これはいいこと)のですが、問題はあります。
