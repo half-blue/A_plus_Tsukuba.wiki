@@ -28,7 +28,8 @@ Vue.createApp({
   ...
 }).mount('#app')
 ```
-と変更する必要があります。
+と変更する必要があります。`refactoring_main`ブランチはVue3に変更されていますが、
+あまりにも破壊的な変更を伴うため、`load_javascript.html`にVue2をコメントアウトして残しています。
  - <s>`vue.min.js`</s>で動作できるようにします。
    - Vue3では`*.prod.js`が本番バージョンらしい。
  - 通常の操作において、エラー・警告がでないコードにします。
@@ -39,6 +40,7 @@ Vue.createApp({
  - `v-on`と`v-model`は併用しません。
    - [これ](https://qiita.com/simezi9/items/c27d69f17d2d08722b3a)や[これ](https://qiita.com/JetNel0/items/8aa1de448a16eb0c5e42)を見るとなぜまずいかわかります。
  - cokkieの操作は[`js-cokkie`](https://github.com/js-cookie/js-cookie)を使うといいかもしれません。CDNで導入できると思います。
+   - `refactoring_main`ブランチには導入されています。 
  - JavaScript標準の関数構文(`function`)を利用し関数を定義する場合、名前空間の利用を検討してください。
 ```JavaScript
 //名前空間の例
