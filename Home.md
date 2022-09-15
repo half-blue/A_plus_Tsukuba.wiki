@@ -21,3 +21,5 @@
    - [djangoのデバッグモードをfalseにしてAzure Web Appにデプロイする方法](https://github.com/half-blue/A_plus_Tsukuba/wiki/django%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%83%A2%E3%83%BC%E3%83%89%E3%82%92false%E3%81%AB%E3%81%97%E3%81%A6Azure-Web-App%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
    - [Azure Web Appでビルド後にスクリプトを自動実行する](https://github.com/half-blue/A_plus_Tsukuba/wiki/Azure-Web-App%E3%81%A7%E3%83%93%E3%83%AB%E3%83%89%E5%BE%8C%E3%81%AB%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%82%92%E8%87%AA%E5%8B%95%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B)
    - [ドメイン関係メモ](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E9%96%A2%E4%BF%82%E3%83%A1%E3%83%A2)
+   - [Apache2設定: django.conf](https://github.com/half-blue/A_plus_Tsukuba/wiki/Apache2%E8%A8%AD%E5%AE%9A:-django.conf)
+   - [Apache2設定: security.conf](https://github.com/half-blue/A_plus_Tsukuba/wiki/Apache2%E8%A8%AD%E5%AE%9A:-security.conf)
