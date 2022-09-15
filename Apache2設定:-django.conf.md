@@ -8,6 +8,14 @@ Alias /static /home/django/A_plus_Tsukuba/static
         Require all granted
 </Directory>
 ```
+この場合の静的ファイルの読み出しに必要な設定は、
+```python
+STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
+STATIC_URL = '/static/'
+```
+のみです。`python manage.py collectstatic`してください。
+
+## 補足
 デフォルト(?)の記述はコメントアウトする必要があります。
 ```
 #Alias /static/ /usr/local/lib/python3.8/dist-packages/django/contrib//admin/static/
