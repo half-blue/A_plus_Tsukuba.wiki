@@ -25,4 +25,4 @@
    - [Apache2設定: security.conf](https://github.com/half-blue/A_plus_Tsukuba/wiki/Apache2%E8%A8%AD%E5%AE%9A:-security.conf)
    - [WAF: ModSecurityについて](https://github.com/half-blue/A_plus_Tsukuba/wiki/WAF:-ModSecurity%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
  - スポンサー関係
-   - 
+   - [スポンサーについて](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
