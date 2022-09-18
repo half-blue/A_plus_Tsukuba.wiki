@@ -15,6 +15,16 @@ STATIC_URL = '/static/'
 ```
 のみです。`python manage.py collectstatic`してください。
 
+## おまけ
+```
+<Location /admin>
+        Require all denied
+        Require ip 130.158.0.0/16
+        Require ip 133.51.0.0/16
+</Location>
+```
+とすると、`/admin`に学内からしかアクセスできなくなります。学内か、全学計算機リモートアクセス、条件が整ったVPNのみで利用できるようになります。
+
 ## 補足
 デフォルト(?)の記述はコメントアウトする必要があります。
 ```
