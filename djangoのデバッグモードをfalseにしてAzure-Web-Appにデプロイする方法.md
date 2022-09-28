@@ -24,7 +24,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 ```
 
 # 依存関係を追加する
-`requirements.text`に以下を追加する。
+`requirements.txt`に以下を追加する。
 ```
 django-cors-headers==3.13.0
 whitenoise==5.3.0
