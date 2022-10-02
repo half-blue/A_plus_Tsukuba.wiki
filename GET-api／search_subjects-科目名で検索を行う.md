@@ -1,8 +1,17 @@
 # GETパラメータ
 `q` 検索クエリ (デフォルト`q=""`)
 # 検索の仕様
-`SELECT (略) FROM board_subject WHERE ILIKE name = q` が実行されます。
-SQLiteではILKE句は大文字小文字を区別しないCONTAINを意味します。
+ - 科目番号は大文字小文字を区別しない先方一致
+ - 科目名・学群・学類で大文字小文字を区別しない「`contain`」検索
+```python
+class search_subjects(ListAPIView):
+    serializer_class = SearchSubjectSerializer
+
+    def get_queryset(self):
+        q :str = self.request.query_params.get("q", "")
+        return Subject.objects.filter(Q(name__icontains = q) | Q(code__startswith = q) | Q(schools__icontains = q) | Q(colleges__icontains = q)).order_by('code')[:500]
+```
+
 
 **このAPIは検索結果の上位500件(codeでソート)のみを返します。**
 ### 留意事項
