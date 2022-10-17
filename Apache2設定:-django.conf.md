@@ -15,7 +15,16 @@ STATIC_URL = '/static/'
 ```
 のみです。`python manage.py collectstatic`してください。
 
-## おまけ
+## 広告画像の置き場をgit管理外にする。
+```
+Alias /ads /home/django/ads
+<Directory /home/django/ads/>
+        Require all granted
+</Directory>
+```
+Look issue #56
+
+## 管理画面を学外からアクセスできなくする
 ```
 <Location /admin>
         Require all denied
