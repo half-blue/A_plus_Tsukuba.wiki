@@ -14,6 +14,7 @@ $ poetry config settings.virtualenvs.in-project true
 ```
 
 # 仮想環境を作成する・更新する
+リポジトリのフォルダに移動し、以下を実行するだけです。
 ```
 poetry install
 ```
