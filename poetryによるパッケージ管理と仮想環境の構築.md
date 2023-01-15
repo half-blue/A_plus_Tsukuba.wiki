@@ -2,7 +2,8 @@
 
 # `pyenv`のインストール（Optionalだが推奨）
 複数のPythonバージョンを共存させるために利用します。やり方はググってね。
-Windowsの場合は既存のPythonを全部消してから`pyenv-win`を入れ、環境を全部リセットしてしまうのが楽です。
+
+Windowsの場合は既存のPythonを全部消してから`pyenv-win`を入れ、環境を全部リセットしてしまうのが楽だしキレイです。
 
 # `poetry`のインストール
 https://python-poetry.org/docs/
