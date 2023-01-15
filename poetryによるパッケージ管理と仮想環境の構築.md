@@ -10,7 +10,7 @@ https://python-poetry.org/docs/
 
 # 仮想環境をプロジェクト内に作成するように設定する。
 ```
-$ poetry config settings.virtualenvs.in-project true
+$ poetry config virtualenvs.in-project true
 ```
 
 # 仮想環境を作成する・更新する
