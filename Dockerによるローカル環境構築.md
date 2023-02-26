@@ -154,6 +154,12 @@ python init/kdb2db_mysql.py
 
 となっていれば成功です．
 
+なお，`build`と`up`は，
+```
+> docker-compose up -d --build
+```
+でまとめて実行することもできます．
+
 間違えてコミットしないように変更を取り消しておいてね．
 
 # 7. テストの実行
