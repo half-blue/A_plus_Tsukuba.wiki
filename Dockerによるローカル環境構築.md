@@ -47,14 +47,14 @@ VSCodeに以下を追加しておくと便利です．
 ```
 > docker ps
 CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS                    PORTS                    NAMES
-8fcafeb5711c   a_plus_tsukuba-web   "python /a_plus_tsuk…"   57 seconds ago   Up 25 seconds             0.0.0.0:8000->8000/tcp   a_plus_tsukuba-web-1
+8fcafeb5711c   a_plus_tsukuba-web   "python manage.py ru…"   57 seconds ago   Up 25 seconds             0.0.0.0:8000->8000/tcp   a_plus_tsukuba-web-1
 a4e978cd3bc3   mariadb:10.0.33      "docker-entrypoint.s…"   57 seconds ago   Up 56 seconds (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql-1
 ```
 ここで，`web`コンテナの`PORTS`が`0.0.0.0:8000->8000/tcp`となっています．
 `0:0:0:0`とはコンテナから見た仮想的なホストマシンのIPアドレスを表しており，これは，
 「ホストマシンの8000番Portとコンテナの8000/tcpを接続するという意味になります．
 
-`docker-compose.yml`ではwebコンテナの`COMMAND`に`python /a_plus_tsukuba/manage.py runserver 0.0.0.0:8000`を指定しています．
+`docker-compose.yml`ではwebコンテナの`COMMAND`に`python manage.py runserver 0.0.0.0:8000`を指定しています．
 コンテナは起動時にこのコマンドを実行します．コマンドが終了するとコンテナは自動で終了します．`runserver`は通常，
 永遠に動き続けるコマンドですが，エラー発生時などには終了します．覚えておくとよいでしょう．
 
@@ -114,11 +114,11 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 
 では，次にレコードを挿入しましょう．
 ```
->cat init/kdb2db_mysql.py | head -n20
+> cat init/kdb2db_mysql.py | head -n20
 ```
 ハードコーディングされているDBの接続情報が正しいか確認します．問題なければ，
 ```
-python init/kdb2db_mysql.py
+> python init/kdb2db_mysql.py
 ```
 が成功するはずです．
 
@@ -137,7 +137,7 @@ python init/kdb2db_mysql.py
 ローカル実行時と違い，変更は即時反映されません．変更を反映するためにはコンテナイメージの再生成が必要になります．
 明示的にイメージを作成する`build`を利用します．
 ```
->docker-compose build
+> docker-compose build
 ```
 最初にコンテナを作成した時よりもだいぶ早いはずです．よく見るとログに`CACHED [ 7/13] RUN poetry install --no-root`などと書かれている
 ことがわかると思います．これについては後述します．
@@ -146,7 +146,7 @@ python init/kdb2db_mysql.py
 `up`はImageからContainerを作成し，実行します．ただし，Imageが存在しない場合，`up`は自動で`build`もしてくれます．
 今回のように，すでにImageが存在する場合は，明示的に`build`する必要があります．
 ```
->docker-compose up -d
+> docker-compose up -d
 ```
 [`http://localhost:8000/`](http://localhost:8000/)にアクセスし，
 
@@ -164,7 +164,7 @@ python init/kdb2db_mysql.py
 
 # 7. テストの実行
 ```
->docker exec a_plus_tsukuba-web-1 pytest
+> docker exec a_plus_tsukuba-web-1 pytest
 ```
 `exec`はコンテナに対してコマンドを発行します．
 
