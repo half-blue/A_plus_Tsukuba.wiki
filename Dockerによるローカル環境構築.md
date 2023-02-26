@@ -80,6 +80,7 @@ Dcokerコンテナ上で生成されたファイルは一時ファイルと呼�
 
  - `docker exec -it a_plus_tsukuba-web-1 bash` コマンド　(`exit`で抜ける)
  - VSCodeの左下「リモートウィンドウを開く」から「Attach to Running Container...」を利用し，VSCodeで入る (Dev Containers拡張機能)
+ - Docker DesktopからCLIを開く（あんまおすすめしません）
 
 まずは，コンテナ内がどうなっているか見てみましょう．
 ```
