@@ -84,7 +84,7 @@ Dcokerコンテナ上で生成されたファイルは一時ファイルと呼�
 
 まずは，コンテナ内がどうなっているか見てみましょう．
 ```
->pwd
+> pwd
 /a_plus_tsukuba
 > ls /
 a_plus_tsukuba  bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  poetry.lock  proc  pyproject.toml  root  run  sbin  srv  sys  tmp  usr  var
