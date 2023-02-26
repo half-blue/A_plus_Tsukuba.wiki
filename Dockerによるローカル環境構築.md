@@ -109,7 +109,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 ```
 このファイルの中身は，gitにおける`.env_local`ファイルとなっています．このコピーの仕組みについては後述します．
 
-ここで注目すべきは，`@my_sql:3306`の部分です．他のコンテナやホストPCからコンテナにアクセスする場合のホスト名は，
+ここで注目すべきは，`@my_sql:3306`の部分です．他のコンテナからコンテナにアクセスする場合のホスト名は，
 コンテナ名を用いることができます．知っていると便利なので覚えておいてください．
 
 では，次にレコードを挿入しましょう．
@@ -129,7 +129,9 @@ python init/kdb2db_mysql.py
 次に，アプリに変更を加えた場合の手順を確認します．
 
 試しに，`Search.html`に何か変更を加えてみましょう．
+
 ![image](https://user-images.githubusercontent.com/40143183/221391006-d8190075-a95f-43d8-8873-6cc5ec0cbd7a.png)
+
 ロゴの下のメッセージを変更してみます．
 
 ローカル実行時と違い，変更は即時反映されません．変更を反映するためにはコンテナイメージの再生成が必要になります．
@@ -147,7 +149,9 @@ python init/kdb2db_mysql.py
 >docker-compose up -d
 ```
 [`http://localhost:8000/`](http://localhost:8000/)にアクセスし，
+
 ![image](https://user-images.githubusercontent.com/40143183/221391256-584707a8-415f-41f1-bbbd-d0717c072c0f.png)
+
 となっていれば成功です．
 
 間違えてコミットしないように変更を取り消しておいてね．
@@ -158,4 +162,66 @@ python init/kdb2db_mysql.py
 ```
 `exec`はコンテナに対してコマンドを発行します．
 
+# 8. DBのみ利用する
+Dockerを使う場合，いちいち`build`しないといけないなど不便な点があります．
+そこで，Djangoはローカルで稼働させ，DBのみDockerを利用することも可能です．
 
+1. `docker-compose up -d` でコンテナを起動
+2. `docker stop a_plus_tsukuba-web-1`で`web`のみ停止させる
+3. `.env_local`を`.env`としてコピー
+4. `.env`のDBポート番号を**3307**に変更．
+5. `.env`のホスト名`my_sql`を`127.0.0.1`に変更
+6. つまり，`DATABASE_URL=mysql://root:rootpass@127.0.0.1:3307/vhoi5_aplus_tsukuba`ならOK
+7. `poetry shell`
+8. `python manage.py runserver`
+
+```
+>docker ps
+CONTAINER ID   IMAGE             COMMAND                  CREATED             STATUS                       PORTS                    NAMES
+9a97c5d82ea8   mariadb:10.0.33   "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql-1
+```
+- 4について：MySQLがインストールされているPCで3306を利用するとポートが競合し，コンテナが起動できないことがあるため，`0.0.0.0:3307->3306/tcp`にしています．
+- 5について：`0.0.0.0:3307->3306/tcp`とあるように，TCPしか使えないため，`localhost`と書いてしまうと通信できない問題があるそうです．`localhost`だとソケット通信になってしまうらしい．
+
+`mysql -u root -h 127.0.0.1 -P 3307 -p`も利用できます．
+
+# 9. `docker-compose.yml`解説
+ここからは，使い方ではなく仕組みを理解するための説明になります．
+
+このファイルは`my_sql`と`web`の各コンテナ（サービス），そしてVolumeの構成を記述しています．
+
+`image`はDocker HubからTagを利用して，イメージをそのままコンテナに利用することを意味します．
+`my_sql`はMariaDBのイメージをそのまま利用します．一方，`build`は`Dockerfile`からイメージを作成することを意味します．
+`web`では`build: .`となっているので，ローカルの`Dockerfile`からイメージを作成します．
+
+`command`は実行するコマンドで，これが終了するとコンテナも終了します．どちらのサービスもエラー発生時以外は起動しっぱなしのコマンドを指定しています．
+
+`ports`は`ホストPCのPort:コンテナのPort`で，両者を接続させることを意味します．
+
+`depens_on`はDBが起動してから`web`を起動するための設定で，DBのヘルスチェックがOKであれば，`web`を起動します．
+健康かどうかの定義は`my_sql`の`healthcheck`に書かれています．
+
+`volume`の設定はまあそう書けば動くみたいな感じです．
+
+# 10. `Dockerfile`解説
+`Dockerfile`は`web`コンテナイメージの設計図です．
+
+`Dockerfile`の特徴として，`build`の際に，「変更の必要がない操作はキャッシュを利用する」という仕様があります．
+`build`を実行すると，初回実行時はかなり時間がかかりますが，2回目以降は短時間で終わります．
+これは上から順に`Dockerfile`を実行し，変更の必要がない部分はキャッシュを利用しスキップしているからです．
+
+一方で，変更が必要な個所が1つ見つかれば，それ以降はすべてキャッシュを利用せず実行されます．
+そこで，変更が少ないもの．重いものを上の方に書く必要があります．これは重要ですので，覚えておいてください．
+
+はじめにベースとなるDocker Hubのイメージを指定します．Python 3.8.10のDebian 10イメージを利用します．
+その後，`python manage.py dbshell`のためのMySQLコネクタや，Poetryをインストールします．
+
+`mkdir`でディレクトリを作成し，`WORKDIR`でカレントディレクトリを設定します．
+`WORKDIR`は`COPY`や`RUN`のカレントディレクトリとなるだけでなく，`docker exec`のカレントにもなります．
+
+その後，`COPY`コマンドでpoetry関連のファイルをローカルからイメージ（コンテナ）にコピーします．
+そして，`poetry install`します．
+
+その後，`.env_local`を`.env`としてコピーします．この際に名前を変更することで，DBに接続できるようになります．
+
+後はプログラムなどをCOPYするだけです．
