@@ -33,7 +33,6 @@ VSCodeに以下を追加しておくと便利です．
 
 # 4. コンテナの作成・実行
 ```
-> docker-compose build
 > docker-compose up -d
 ```
 `docker-compose`コマンドは，複数のコンテナから構成されるサービスを簡単に管理できるコマンドで，
