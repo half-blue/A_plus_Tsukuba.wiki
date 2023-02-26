@@ -182,7 +182,7 @@ Dockerを使う場合，いちいち`build`しないといけないなど不便�
 8. `python manage.py runserver`
 
 ```
->docker ps
+> docker ps
 CONTAINER ID   IMAGE             COMMAND                  CREATED             STATUS                       PORTS                    NAMES
 9a97c5d82ea8   mariadb:10.0.33   "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql-1
 ```
