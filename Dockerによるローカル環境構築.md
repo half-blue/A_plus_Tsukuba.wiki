@@ -191,7 +191,30 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED             ST
 
 `mysql -u root -h 127.0.0.1 -P 3307 -p`も利用できます．
 
-# 9. `docker-compose.yml`解説
+# 9. VSCodeタスクの利用
+VSCodeのTask機能を使うことで、今までのコマンド操作をコマンドパレットやショートカットキーで操作できるようにします。
+
+## 5. 修正の反映
+**Ctrl/Cmd + Shift + B**
+
+## 6.コンテナ内でのpytest実行
+ただし、buildも行います。
+
+**Ctrl/Cmd + Shfit + P**⇒**Tasks: Run Test Task**
+
+この方法でテストを実行すると、テストに失敗した場合、
+
+![image](https://user-images.githubusercontent.com/40143183/222948709-de74ac28-e210-4529-931c-ed66da0a337f.png)
+
+このようにエディタで教えてくれるように設定しています。
+**Tasks: Run Test Task**に対して、**Ctrl/Cmd + Shift + T**などの[ショートカットを設定すれば](https://maku.blog/p/zn2er4g/#%E3%83%86%E3%82%B9%E3%83%88%E3%82%BF%E3%82%B9%E3%82%AF%E5%AE%9F%E8%A1%8C%E7%94%A8%E3%81%AE%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%AD%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)、この操作を簡単に実行できます。
+
+## 8. DBのみ利用する
+**Ctrl/Cmd + Shfit + P**⇒**Tasks: Run Task**⇒**Run the DB container only...**
+
+
+
+# A1. `docker-compose.yml`解説
 ここからは，使い方ではなく仕組みを理解するための説明になります．
 
 このファイルは`my_sql`と`web`の各コンテナ（サービス），そしてVolumeの構成を記述しています．
@@ -209,7 +232,7 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED             ST
 
 `volume`の設定はまあそう書けば動くみたいな感じです．
 
-# 10. `Dockerfile`解説
+# A2. `Dockerfile`解説
 `Dockerfile`は`web`コンテナイメージの設計図です．
 
 `Dockerfile`の特徴として，`build`の際に，「変更の必要がない操作はキャッシュを利用する」という仕様があります．
