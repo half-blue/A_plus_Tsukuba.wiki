@@ -47,8 +47,8 @@ VSCodeに以下を追加しておくと便利です．
 ```
 > docker ps
 CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS                    PORTS                    NAMES
-8fcafeb5711c   a_plus_tsukuba-web   "python manage.py ru…"   57 seconds ago   Up 25 seconds             0.0.0.0:8000->8000/tcp   a_plus_tsukuba-web-1
-a4e978cd3bc3   mariadb:10.0.33      "docker-entrypoint.s…"   57 seconds ago   Up 56 seconds (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql-1
+341724ff0027   a_plus_tsukuba-web   "python manage.py ru…"   36 seconds ago   Up 5 seconds              0.0.0.0:8000->8000/tcp   a_plus_tsukuba-web
+97d703c47ad6   mariadb:10.0.33      "docker-entrypoint.s…"   37 seconds ago   Up 36 seconds (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-db
 ```
 ここで，`web`コンテナの`PORTS`が`0.0.0.0:8000->8000/tcp`となっています．
 `0:0:0:0`とはコンテナから見た仮想的なホストマシンのIPアドレスを表しており，これは，
@@ -65,9 +65,9 @@ ProgrammingError at /search/
 ```
 また，djangoのログは以下のように確認します．
 ```
-> docker logs a_plus_tsukuba-web-1
+> docker logs a_plus_tsukuba-web
 ```
-`a_plus_tsukuba-web-1`というのは`docker ps`における`NAMES`の値です．
+`a_plus_tsukuba-web`というのは`docker ps`における`NAMES`の値です．この値は`docker-compose.yml`で固定されています。
 
 また，Docker Desktopでもログやコンテナの起動状態をGUIで分かりやすく確認・操作できます．
 
@@ -78,7 +78,7 @@ Dcokerコンテナ上で生成されたファイルは一時ファイルと呼�
 
 はじめに，`web`コンテナの中に入りましょう．いくつか方法があります．
 
- - `docker exec -it a_plus_tsukuba-web-1 bash` コマンド　(`exit`で抜ける)
+ - `docker exec -it a_plus_tsukuba-web bash` コマンド　(`exit`で抜ける)
  - VSCodeの左下「リモートウィンドウを開く」から「Attach to Running Container...」を利用し，VSCodeで入る (Dev Containers拡張機能)
  - Docker DesktopからCLIを開く（あんまおすすめしません）
 
@@ -164,7 +164,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 
 # 7. テストの実行
 ```
-> docker exec a_plus_tsukuba-web-1 pytest
+> docker exec a_plus_tsukuba-web pytest
 ```
 `exec`はコンテナに対してコマンドを発行します．
 
@@ -173,7 +173,7 @@ Dockerを使う場合，いちいち`build`しないといけないなど不便�
 そこで，Djangoはローカルで稼働させ，DBのみDockerを利用することも可能です．
 
 1. `docker-compose up -d` でコンテナを起動
-2. `docker stop a_plus_tsukuba-web-1`で`web`のみ停止させる
+2. `docker stop a_plus_tsukuba-web`で`web`のみ停止させる
 3. `.env_local`を`.env`としてコピー
 4. `.env`のDBポート番号を**3307**に変更．
 5. `.env`のホスト名`my_sql`を`127.0.0.1`に変更
@@ -184,7 +184,7 @@ Dockerを使う場合，いちいち`build`しないといけないなど不便�
 ```
 > docker ps
 CONTAINER ID   IMAGE             COMMAND                  CREATED             STATUS                       PORTS                    NAMES
-9a97c5d82ea8   mariadb:10.0.33   "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql-1
+9a97c5d82ea8   mariadb:10.0.33   "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)   0.0.0.0:3307->3306/tcp   a_plus_tsukuba-my_sql
 ```
 - 4について：MySQLがインストールされているPCで3306を利用するとポートが競合し，コンテナが起動できないことがあるため，`0.0.0.0:3307->3306/tcp`にしています．
 - 5について：`0.0.0.0:3307->3306/tcp`とあるように，TCPしか使えないため，`localhost`と書いてしまうと通信できない問題があるそうです．`localhost`だとソケット通信になってしまうらしい．
