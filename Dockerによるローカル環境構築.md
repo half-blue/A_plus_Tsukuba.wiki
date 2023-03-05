@@ -207,6 +207,7 @@ VSCodeのTask機能を使うことで、今までのコマンド操作をコマ�
 ![image](https://user-images.githubusercontent.com/40143183/222948709-de74ac28-e210-4529-931c-ed66da0a337f.png)
 
 このようにエディタで教えてくれるように設定しています。
+
 **Tasks: Run Test Task**に対して、**Ctrl/Cmd + Shift + T**などの[ショートカットを設定すれば](https://maku.blog/p/zn2er4g/#%E3%83%86%E3%82%B9%E3%83%88%E3%82%BF%E3%82%B9%E3%82%AF%E5%AE%9F%E8%A1%8C%E7%94%A8%E3%81%AE%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%AD%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)、この操作を簡単に実行できます。
 
 ## 8. DBのみ利用する
