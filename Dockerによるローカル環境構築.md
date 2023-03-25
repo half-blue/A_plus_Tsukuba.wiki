@@ -143,10 +143,11 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 
 ![image](https://user-images.githubusercontent.com/40143183/221391256-584707a8-415f-41f1-bbbd-d0717c072c0f.png)
 
-これはVolumeという機能によって，**ローカル環境の`./board/`と`./A_plus_Tsukuba`が
-同期しているためです．**そのため，コンテナ内でデータを削除すると，ローカルのデータも失われます．ご注意ください．
+これはVolumeという機能によって，**ローカル環境の`./board/`と`./A_plus_Tsukuba`が同期しているためです．**
+そのため，コンテナ内でデータを削除すると，ローカルのデータも失われます．ご注意ください．
 
-**一方で，`./board/`と`./A_plus_Tsukuba`以外では，変更は即時反映されません．**変更を反映するためにはコンテナイメージの再生成が必要になります．
+**一方で，`./board/`と`./A_plus_Tsukuba`以外では，変更は即時反映されません（ローカルと同期しません．）．**
+変更を反映するためにはコンテナイメージの再生成が必要になります．
 
 再生成には，明示的にイメージを作成する`build`を利用します．
 ```
@@ -200,10 +201,10 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED             ST
 # 9. VSCodeタスクの利用
 VSCodeのTask機能を使うことで，今までのコマンド操作をコマンドパレットやショートカットキーで操作できるようにします．
 
-## 5. 修正の反映
+## 5. コンテナイメージのビルド
 **Ctrl/Cmd + Shift + B**
 
-## 6.コンテナ内でのpytest実行
+## 6. コンテナ内でのpytest実行
 buildは行われません．
 
 **Ctrl/Cmd + Shfit + P**⇒**Tasks: Run Test Task**
