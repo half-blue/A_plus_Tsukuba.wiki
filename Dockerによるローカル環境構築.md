@@ -67,7 +67,7 @@ ProgrammingError at /search/
 ```
 > docker logs a_plus_tsukuba-web
 ```
-`a_plus_tsukuba-web`というのは`docker ps`における`NAMES`の値です．この値は`docker-compose.yml`で固定されています。
+`a_plus_tsukuba-web`というのは`docker ps`における`NAMES`の値です．この値は`docker-compose.yml`で固定されています．
 
 また，Docker Desktopでもログやコンテナの起動状態をGUIで分かりやすく確認・操作できます．
 
@@ -98,7 +98,12 @@ a_plus_tsukuba  bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  poetry.l
 ```
 > python manage.py makemigrations board
 > python manage.py migrate
+
+※この操作に失敗する場合は，migrationファイルを一度削除して，再実行してください．
+> rm ./board/migrations/*
+ただし，後述しますが，./board/以下のファイルはローカルマシンと同期していますので注意してください．
 ```
+
 この際，djangoは`.env`に書かれたDBへとアクセスしています，
 ```
 > cat .env
@@ -123,7 +128,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 が成功するはずです．
 
 改めて，[`http://localhost:8000/`](http://localhost:8000/)にアクセスし，サイトが表示されれば成功です．
-なお，システムメッセージ生成の際の時刻計算に時差バグがあり，数日間は新しい投稿をしても新しい投稿にならない問題があります．
+なお，システムメッセージ生成の際の時刻計算に時差バグ？があり，数日間は新しい投稿をしても新しい投稿にならない問題があります．
 
 # 6. 修正の反映
 次に，アプリに変更を加えた場合の手順を確認します．
@@ -134,13 +139,20 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 
 ロゴの下のメッセージを変更してみます．
 
-ローカル実行時と違い，変更は即時反映されません．変更を反映するためにはコンテナイメージの再生成が必要になります．
-明示的にイメージを作成する`build`を利用します．
+ローカル環境と同じように，変更は即時反映されます．
+
+![image](https://user-images.githubusercontent.com/40143183/221391256-584707a8-415f-41f1-bbbd-d0717c072c0f.png)
+
+これはVolumeという機能によって，**ローカル環境の`./board/`と`./A_plus_Tsukuba`が
+同期しているためです．**そのため，コンテナ内でデータを削除すると，ローカルのデータも失われます．ご注意ください．
+
+**一方で，`./board/`と`./A_plus_Tsukuba`以外では，変更は即時反映されません．**変更を反映するためにはコンテナイメージの再生成が必要になります．
+
+再生成には，明示的にイメージを作成する`build`を利用します．
 ```
 > docker-compose build
 ```
-最初にコンテナを作成した時よりもだいぶ早いはずです．よく見るとログに`CACHED [ 7/13] RUN poetry install --no-root`などと書かれている
-ことがわかると思います．これについては後述します．
+最初にコンテナを作成した時よりもだいぶ早くなります．よく見るとログに`CACHED [ 7/13] RUN poetry install --no-root`などと書かれていることがわかると思います．これについては後述します．
 
 `build`はコンテナの「母型」であるImageを生成するコマンドで，
 `up`はImageからContainerを作成し，実行します．ただし，Imageが存在しない場合，`up`は自動で`build`もしてくれます．
@@ -148,11 +160,6 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 ```
 > docker-compose up -d
 ```
-[`http://localhost:8000/`](http://localhost:8000/)にアクセスし，
-
-![image](https://user-images.githubusercontent.com/40143183/221391256-584707a8-415f-41f1-bbbd-d0717c072c0f.png)
-
-となっていれば成功です．
 
 なお，`build`と`up`は，
 ```
@@ -160,7 +167,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 ```
 でまとめて実行することもできます．
 
-間違えてコミットしないように変更を取り消しておいてね．
+※間違えてコミットしないように`Search.html`の変更を取り消しておいてね．
 
 # 7. テストの実行
 ```
@@ -169,8 +176,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
 `exec`はコンテナに対してコマンドを発行します．
 
 # 8. DBのみ利用する
-Dockerを使う場合，いちいち`build`しないといけないなど不便な点があります．
-そこで，Djangoはローカルで稼働させ，DBのみDockerを利用することも可能です．
+Djangoはローカルで稼働させ，DBのみDockerを利用することも可能です．
 
 1. `docker-compose up -d` でコンテナを起動
 2. `docker stop a_plus_tsukuba-web`で`web`のみ停止させる
@@ -192,23 +198,23 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED             ST
 `mysql -u root -h 127.0.0.1 -P 3307 -p`も利用できます．
 
 # 9. VSCodeタスクの利用
-VSCodeのTask機能を使うことで、今までのコマンド操作をコマンドパレットやショートカットキーで操作できるようにします。
+VSCodeのTask機能を使うことで，今までのコマンド操作をコマンドパレットやショートカットキーで操作できるようにします．
 
 ## 5. 修正の反映
 **Ctrl/Cmd + Shift + B**
 
 ## 6.コンテナ内でのpytest実行
-ただし、buildも行います。
+buildは行われません．
 
 **Ctrl/Cmd + Shfit + P**⇒**Tasks: Run Test Task**
 
-この方法でテストを実行すると、テストに失敗した場合、
+この方法でテストを実行すると，テストに失敗した場合，
 
 ![image](https://user-images.githubusercontent.com/40143183/222948709-de74ac28-e210-4529-931c-ed66da0a337f.png)
 
-このようにエディタで教えてくれるように設定しています。
+このようにエディタで教えてくれるように設定しています．
 
-**Tasks: Run Test Task**に対して、**Ctrl/Cmd + Shift + T**などの[ショートカットを設定すれば](https://maku.blog/p/zn2er4g/#%E3%83%86%E3%82%B9%E3%83%88%E3%82%BF%E3%82%B9%E3%82%AF%E5%AE%9F%E8%A1%8C%E7%94%A8%E3%81%AE%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%AD%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)、この操作を簡単に実行できます。
+**Tasks: Run Test Task**に対して，**Ctrl/Cmd + Shift + T**などの[ショートカットを設定すれば](https://maku.blog/p/zn2er4g/#%E3%83%86%E3%82%B9%E3%83%88%E3%82%BF%E3%82%B9%E3%82%AF%E5%AE%9F%E8%A1%8C%E7%94%A8%E3%81%AE%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%AD%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)，この操作を簡単に実行できます．
 
 ## 8. DBのみ利用する
 **Ctrl/Cmd + Shfit + P**⇒**Tasks: Run Task**⇒**Run the DB container only...**
@@ -231,7 +237,9 @@ VSCodeのTask機能を使うことで、今までのコマンド操作をコマ�
 `depens_on`はDBが起動してから`web`を起動するための設定で，DBのヘルスチェックがOKであれば，`web`を起動します．
 健康かどうかの定義は`my_sql`の`healthcheck`に書かれています．
 
-`volume`の設定はまあそう書けば動くみたいな感じです．
+`volume`の設定は．
+ - `my_sql`では．データを永続化するために利用しています．このデータを削除する場合は，Docker Desktopから，`a_plus_tsukuba_data-volume`を削除します．
+ - `web`では，ローカルの`./board`と`./A_plus_Tsukuba`がコンテナと同期されます．
 
 # A2. `Dockerfile`解説
 `Dockerfile`は`web`コンテナイメージの設計図です．
@@ -254,4 +262,4 @@ VSCodeのTask機能を使うことで、今までのコマンド操作をコマ�
 
 その後，`.env_local`を`.env`としてコピーします．この際に名前を変更することで，DBに接続できるようになります．
 
-後はプログラムなどをCOPYするだけです．
+後はプログラムなどをCOPYするだけです．`./board`と`./A_plus_Tsukuba`は`docker-compose.yml`でローカルと同期するため，`Dockerfile`では触れません．
