@@ -27,7 +27,6 @@ VSCodeに以下を追加しておくと便利です．
  - [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
 # 3. VSCodeでA+つくばのディレクトリを開く
-0. Git Graphから`local-docker`ブランチをチェックアウトします (まだマージされていないので)
 1. `docker-compose.yml`と`Dockerfile`がルートに配置されていることを確認します．
 2. ターミナルを開きます
 
