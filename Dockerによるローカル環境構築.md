@@ -106,7 +106,7 @@ a_plus_tsukuba  bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  poetry.l
 **ローカル環境から**コンテナのMariaDBに接続します．ローカル環境で，`mysql`コマンドが通らない場合は，MySQLかMariaDBをローカル環境にインストールしてください。
 ```
 > mysql -u root -h 127.0.0.1 --port 3307 -p --default-character-set=utf8mb4
-Enter password: ********
+Enter password: rootpass
 ```
 次に，データベースを選択します．データベースはDjangoが勝手に作ってくれるみたいです．
 ```
