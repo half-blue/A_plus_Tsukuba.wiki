@@ -75,6 +75,10 @@ Dcokerコンテナ上で生成されたファイルは一時ファイルと呼�
 ただし，Volumeという機能を使うことで，データを永続化できます．`my_sql`コンテナはVolumeを利用し，データを永続化しています．
 そのため，この操作は1度のみで済みます．
 
+※すでにボリュームが存在する際にデータを初期化した場合は，①まずA+つくばのコンテナを削除し，②Docker Desktopの「Volumes
+」から，`a_plus_tsukuba_data-volume`を削除してください．
+
+## コンテナの中に入る
 はじめに，`web`コンテナの中に入りましょう．いくつか方法があります．
 
  - `docker exec -it a_plus_tsukuba-web bash` コマンド　(`exit`で抜ける)
@@ -88,46 +92,97 @@ Dcokerコンテナ上で生成されたファイルは一時ファイルと呼�
 > ls /
 a_plus_tsukuba  bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  poetry.lock  proc  pyproject.toml  root  run  sbin  srv  sys  tmp  usr  var
 ```
-主要なファイルは`a_plus_tsukuba`にコピーされています．
+主要なファイルは`a_plus_tsukuba`にコピーされています．これらは，基本的にローカルのファイルと同期しています．コンテナ内でファイルを削除すると，ローカルからも削除されます．
 ```
 > ls -A
 .env  A_plus_Tsukuba  board  init  manage.py  pytest.ini
 ```
-まずはテーブルを作成しましょう．
-```
-> python manage.py makemigrations board
-> python manage.py migrate
 
-※この操作に失敗する場合は，migrationファイルを一度削除して，再実行してください．
-> rm ./board/migrations/*
-ただし，後述しますが，./board/以下のファイルはローカルマシンと同期していますので注意してください．
+`exit`で抜けることができます．
+
+## DBへのデータの挿入
+空っぽのデータベースにデータを挿入します．[本番環境のダンプデータ](https://github.com/half-blue/aplus-maintenance-2023/blob/main/dump_utf8mb4_20230408_2023syllabus.sql)をダウンロードしておきます．
+
+**ローカル環境から**コンテナのMariaDBに接続します．ローカル環境で，`mysql`コマンドが通らない場合は，MySQLかMariaDBをローカル環境にインストールしてください。
+```
+> mysql -u root -h 127.0.0.1 --port 3307 -p --default-character-set=utf8mb4
+Enter password: ********
+```
+次に，データベースを選択します．データベースはDjangoが勝手に作ってくれるみたいです．
+```
+MariaDB [(none)]> show databases;
++---------------------+
+| Database            |
++---------------------+
+| information_schema  |
+| mysql               |
+| performance_schema  |
+| vhoi5_aplus_tsukuba |
++---------------------+
+4 rows in set (0.00 sec)
+
+MariaDB [(none)]> use vhoi5_aplus_tsukuba;
+Database changed
+```
+ここでデータベースの文字コードを変更します．おまじないだと思ってください．
+```
+MariaDB [vhoi5_aplus_tsukuba]> ALTER DATABASE vhoi5_aplus_tsukuba CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+Query OK, 1 row affected (0.00 sec)
 ```
 
-この際，djangoは`.env`に書かれたDBへとアクセスしています，
+テーブルを作成し，データを挿入するためにダンプデータを利用します．
+ダンプデータの相対パスを指定してください．
+```
+MariaDB [vhoi5_aplus_tsukuba]> source dump_utf8mb4_20230408_2023syllabus.sql;
+```
+Errorが出なければ大丈夫です．`exit`で抜けます．
+
+改めて，[`http://localhost:8000/`](http://localhost:8000/)にアクセスし，サイトが表示されれば成功です．
+また，念のため「🍣」などの絵文字が投稿できるか確認してください．
+
+## webコンテナ内からのDBへのアクセス．
+コンテナ内からデータベースに接続することもできます．
+### `dbshell`を用いた方法
+```
+> python manage.py dbshell
+```
+
+ここで，正常に設定できている場合，文字コードの設定は以下のようになります．
+```
+MariaDB [vhoi5_aplus_tsukuba]> SHOW VARIABLES like 'char%';
++--------------------------+----------------------------+
+| Variable_name            | Value                      |
++--------------------------+----------------------------+
+| character_set_client     | utf8mb4                    |
+| character_set_connection | utf8mb4                    |
+| character_set_database   | utf8mb4                    |
+| character_set_filesystem | binary                     |
+| character_set_results    | utf8mb4                    |
+| character_set_server     | utf8                       |
+| character_set_system     | utf8                       |
+| character_sets_dir       | /usr/share/mysql/charsets/ |
++--------------------------+----------------------------+
+8 rows in set (0.001 sec)
+```
+
+`dbshell`を利用する際，djangoは`.env`に書かれたDBへとアクセスしています，
 ```
 > cat .env
 SECRET_KEY=django-insecure-DOCKER-LOCAL-KEY
 DEBUG=True
 ALLOWED_HOSTS=*
-DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba
+DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba?charset=utf8mb4&sql_mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
 ```
 このファイルの中身は，gitにおける`.env_local`ファイルとなっています．このコピーの仕組みについては後述します．
 
 ここで注目すべきは，`@my_sql:3306`の部分です．他のコンテナからコンテナにアクセスする場合のホスト名は，
 コンテナ名を用いることができます．知っていると便利なので覚えておいてください．
 
-では，次にレコードを挿入しましょう．
+### `mysql`を使う方法
 ```
-> cat init/kdb2db_mysql.py | head -n20
+> mysql -u root -p -h my_sql --default-character-set=utf8mb4
 ```
-ハードコーディングされているDBの接続情報が正しいか確認します．問題なければ，
-```
-> python init/kdb2db_mysql.py
-```
-が成功するはずです．
-
-改めて，[`http://localhost:8000/`](http://localhost:8000/)にアクセスし，サイトが表示されれば成功です．
-なお，システムメッセージ生成の際の時刻計算に時差バグ？があり，数日間は新しい投稿をしても新しい投稿にならない問題があります．
+早速`my_sql`が使えます．
 
 # 6. 修正の反映
 次に，アプリに変更を加えた場合の手順を確認します．
