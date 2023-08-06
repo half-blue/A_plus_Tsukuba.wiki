@@ -18,6 +18,8 @@
    - [利用規約（案）](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84%E3%81%AE%E8%8D%89%E6%A1%88)
    - [プライバシーポリシー（案）](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E8%8D%89%E6%A1%88)
    - [開発メンバー紹介](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E9%96%8B%E7%99%BA%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E7%B4%B9%E4%BB%8B)
+ - 開発メモ、開発ドキュメント
+   - [Cookieの内容の例](https://github.com/half-blue/A_plus_Tsukuba/wiki/Cookie%E8%A8%AD%E5%AE%9A)
  - 開発環境
    - [poetryによるパッケージ管理と仮想環境の構築](https://github.com/half-blue/A_plus_Tsukuba/wiki/poetry%E3%81%AB%E3%82%88%E3%82%8B%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E7%AE%A1%E7%90%86%E3%81%A8%E4%BB%AE%E6%83%B3%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
    - [Dockerによるローカル環境構築の方法](https://github.com/half-blue/A_plus_Tsukuba/wiki/Docker%E3%81%AB%E3%82%88%E3%82%8B%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)
