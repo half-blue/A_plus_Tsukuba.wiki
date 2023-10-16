@@ -11,6 +11,6 @@ ex)
 Name: bookmark  
 Value: {"4659":"オートマトンと形式言語(亀山 幸義)","4677":"オペレーティングシステムI(加藤 和彦,阿部 洋丈)"}
 ## prime_student_alert_hide （教科書情報にPrimeの広告を表示するか）
-Name: prime_student_alert_hide
-Value: true (非表示状態を維持)
-Note: expireは比較的短くしている（数ヶ月）
+Name: prime_student_alert_hide  
+Value: true (非表示状態を維持)  
+Note: expireは比較的短くしている（数ヶ月）  
