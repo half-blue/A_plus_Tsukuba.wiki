@@ -15,3 +15,7 @@ A+つくばのスレッドはA+つくば独自のスレッドIDをURLに利用�
 https://www.aplus-tsukuba.net/threads/codes/GC13201 → https://www.aplus-tsukuba.net/threads/4726/
 
 `https://www.aplus-tsukuba.net/threads/codes/科目コード`で遷移できます。科目コードは大文字小文字は区別せず、存在しない場合は404を返します。
+
+## 検討中の機能
+ - 評価情報のAPI
+ - 何らかの通知機能（RSS/LINE bot????)
