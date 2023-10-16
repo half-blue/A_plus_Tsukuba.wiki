@@ -7,6 +7,7 @@
 誰でも編集できます。（既存項目の編集は慎重に。）
 
 # Index
+ - [A+つくば for Developers (外部の開発者向けページ)](https://github.com/half-blue/A_plus_Tsukuba/wiki/A-%E3%81%A4%E3%81%8F%E3%81%B0-for-Developers)
  - API定義
    - [`GET /api/get_subthreads`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET--api%EF%BC%8Fget_subthreads-%E8%A6%AA%E3%83%AC%E3%82%B9%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8BAPI)
    - [`GET /api/get_replies`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET--api--get_repilies-%E6%8C%87%E5%AE%9A%E3%81%95%E3%82%8C%E3%81%9F%E8%A6%AA%E3%83%AC%E3%82%B9%E3%81%AE%E5%AD%90%E3%83%AC%E3%82%B9%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B)
