@@ -1,4 +1,3 @@
-# 注意
 本機能はbeta機能です。
 
 改善のためのご意見等ありましたら、[UNTIL](https://until-tsukuba.github.io/)のDiscordサーバ「#a_plus_tsukuba」チャンネルにお願いします。
@@ -20,7 +19,7 @@ Review APIは筑波大生向けのサービスを開発している方向けの�
  2. ヘッダの**User-Agentにそのプロダクト名を記載すること**（利用状況を把握するためです）
 
 # API仕様
-エントリポイント： `/api/subject/{SUBCODE}/scores`
+エンドポイント： `https://www.aplus-tsukuba.net/api/subject/{SUBCODE}/scores`
 
 許可メソッド：
  - `GET` のみ
