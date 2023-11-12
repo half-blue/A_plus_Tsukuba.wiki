@@ -3,7 +3,7 @@ A+つくば運営チームは、筑波大生向けサービスを開発してい
 このページでは、そのような開発者の皆さまのための情報を提供します。
 
 # 運営チームや開発者同士の交流
-「[UNTIL](https://until-tsukuba.github.io/)」Discordサーバ内の`#aplus_tsukuba`」チャンネルで情報を交換できます、是非ご参加ください。
+「[UNTIL](https://until-tsukuba.github.io/)」Discordサーバ内の`#a_plus_tsukuba`」チャンネルで情報を交換できます、是非ご参加ください。
 
 # 開発者向け機能
 A+つくばとサービス連携するための機能をA＋つくばでは順次開発する予定です。
