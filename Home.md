@@ -14,6 +14,7 @@
    - [`GET /api/search_subjects`](https://github.com/half-blue/A_plus_Tsukuba/wiki/GET-api%EF%BC%8Fsearch_subjects-%E7%A7%91%E7%9B%AE%E5%90%8D%E3%81%A7%E6%A4%9C%E7%B4%A2%E3%82%92%E8%A1%8C%E3%81%86)
    - [`POST /api/post_subthreads`](https://github.com/half-blue/A_plus_Tsukuba/wiki/POST-api%EF%BC%8Fpost_subthreads-%E3%82%B5%E3%83%96%E3%82%B9%E3%83%AC%E3%83%83%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90)
    - [`POST /api/post_replies`](https://github.com/half-blue/A_plus_Tsukuba/wiki/POST-api%EF%BC%8Fpost_replies%E3%80%80%E8%BF%94%E4%BF%A1%E3%81%AE%E8%BF%BD%E5%8A%A0)
+   - [`GET /api/subject/{SUBCODE}/scores`](https://github.com/half-blue/A_plus_Tsukuba/wiki/Review-API-(%E5%A4%96%E9%83%A8%E9%96%8B%E7%99%BA%E8%80%85%E5%90%91%E3%81%91%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97API)) 
  - ドキュメント
    - [A+つくばリファクタリングプロジェクト](https://github.com/half-blue/A_plus_Tsukuba/wiki/A-%E3%81%A4%E3%81%8F%E3%81%B0%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88)
    - [利用規約（案）](https://github.com/half-blue/A_plus_Tsukuba/wiki/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84%E3%81%AE%E8%8D%89%E6%A1%88)
