@@ -1,6 +1,6 @@
 本機能はbeta機能です。
 
-改善のためのご意見等ありましたら、[UNTIL](https://until-tsukuba.github.io/)のDiscordサーバ「#aplus_tsukuba」チャンネルにお願いします。
+改善のためのご意見等ありましたら、[UNTIL](https://until-tsukuba.github.io/)のDiscordサーバ「#a_plus_tsukuba」チャンネルにお願いします。
 
 お気軽にフィードバックお願いします。
 # Review API について
