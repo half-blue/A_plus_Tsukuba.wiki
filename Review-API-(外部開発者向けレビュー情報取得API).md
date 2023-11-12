@@ -1,5 +1,9 @@
 # 注意
-本稿は下書きです。
+本機能はbeta機能です。
+
+改善のためのご意見等ありましたら、[UNTIL](https://until-tsukuba.github.io/)のDiscordサーバ「#a_plus_tsukuba」チャンネルにお願いします。
+
+お気軽にフィードバックお願いします。
 # Review API について
 <img src="https://github.com/half-blue/A_plus_Tsukuba/assets/40143183/04bbe87a-dc90-4adb-bf28-bf55392fdaba" width="500px" />
 
@@ -26,7 +30,7 @@ Review APIは筑波大生向けのサービスを開発している方向けの�
 
 例：**あとでローカルホストじゃなくする**
 ```sh
-$ curl -s -H "User-Agent: HogeHogeApp" http://localhost:8000/api/subject/GC12701/scores | jq
+$ curl -s -H "User-Agent: HogeHogeApp" https://www.aplus-tsukuba.net/api/subject/GC12701/scores | jq
 {
   "subcode": "GC12701",
   "average_ratings_overall": 1.6667,
@@ -58,13 +62,13 @@ $ curl -s -H "User-Agent: HogeHogeApp" http://localhost:8000/api/subject/GC12701
 ```sh
 # 存在しない科目コードをクエリした場合
 # HTTP 404 Not Found
-$ curl -s -H "User-Agent: HogeHogeApp" http://localhost:8000/api/subject/NO_CODE/scores | jq
+$ curl -s -H "User-Agent: HogeHogeApp" https://www.aplus-tsukuba.net/api/subject/NO_CODE/scores | jq
 {
   "detail": "No such subject code"
 }
 # レビューが無効化されている科目コード（例：雑談スレッド）をクエリした場合
 # HTTP 405 Method Not Allowed
-$ curl -s -H "User-Agent: HogeHogeApp" http://localhost:8000/api/subject/XXX_TALK_G/scores | jq
+$ curl -s -H "User-Agent: HogeHogeApp" https://www.aplus-tsukuba.net/api/subject/XXX_TALK_G/scores | jq
 {
   "detail": "Reviews are disabled for this subject"
 }
