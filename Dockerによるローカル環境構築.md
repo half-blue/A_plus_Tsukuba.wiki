@@ -30,11 +30,19 @@ VSCodeに以下を追加しておくと便利です．
 1. `docker-compose.yml`と`Dockerfile`がルートに配置されていることを確認します．
 2. ターミナルを開きます
 
+注：M1 Macユーザはここで，`docker-compose.override.yml.forM1MacUsers`ファイルをコピーし，`docker-compose.override.yml`として保存してください．
+
 # 4. コンテナの作成・実行
+## 4.1 ネットワークの作成
+`docker compose`を行う前に，一度だけ，ネットワーク作成のコマンドを実行する必要があります．
 ```
-> docker-compose up -d
+> docker network create aplus-network
 ```
-`docker-compose`コマンドは，複数のコンテナから構成されるサービスを簡単に管理できるコマンドで，
+## 4.2 コンテナの作成と実行
+```
+> docker compose up -d
+```
+`docker compose`コマンドは，複数のコンテナから構成されるサービスを簡単に管理できるコマンドで，
 `docker-compose.yml`に記述された`my_sql`コンテナと`web`コンテナを管理します．
 
 `up`はコンテナの作成と実行を同時に行うコマンドです．`-d`はコンテナ実行ログを出力せず，
@@ -205,7 +213,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba?charset=utf8m
 
 再生成には，明示的にイメージを作成する`build`を利用します．
 ```
-> docker-compose build
+> docker compose build
 ```
 最初にコンテナを作成した時よりもだいぶ早くなります．よく見るとログに`CACHED [ 7/13] RUN poetry install --no-root`などと書かれていることがわかると思います．これについては後述します．
 
@@ -213,12 +221,12 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba?charset=utf8m
 `up`はImageからContainerを作成し，実行します．ただし，Imageが存在しない場合，`up`は自動で`build`もしてくれます．
 今回のように，すでにImageが存在する場合は，明示的に`build`する必要があります．
 ```
-> docker-compose up -d
+> docker compose up -d
 ```
 
 なお，`build`と`up`は，
 ```
-> docker-compose up -d --build
+> docker compose up -d --build
 ```
 でまとめて実行することもできます．
 
@@ -233,7 +241,7 @@ DATABASE_URL=mysql://root:rootpass@my_sql:3306/vhoi5_aplus_tsukuba?charset=utf8m
 # 8. DBのみ利用する
 Djangoはローカルで稼働させ，DBのみDockerを利用することも可能です．
 
-1. `docker-compose up -d` でコンテナを起動
+1. `docker compose up -d` でコンテナを起動
 2. `docker stop a_plus_tsukuba-web`で`web`のみ停止させる
 3. `.env_local`を`.env`としてコピー
 4. `.env`のDBポート番号を**3307**に変更．
@@ -295,6 +303,8 @@ buildは行われません．
 `volume`の設定は．
  - `my_sql`では．データを永続化するために利用しています．このデータを削除する場合は，Docker Desktopから，`a_plus_tsukuba_data-volume`を削除します．
  - `web`では，ローカルの`./board`と`./A_plus_Tsukuba`がコンテナと同期されます．
+
+`network`の設定は他の`docker-compose.yml`で定義されるコンテナ群から`my_sql`にアクセスできるようにするための設定です．
 
 # A2. `Dockerfile`解説
 `Dockerfile`は`web`コンテナイメージの設計図です．
