@@ -2,6 +2,7 @@
 あまりちゃんと確かめてませんが，
  - Windowsの場合はやや難しく，[この記事](https://zenn.dev/ttani/articles/wsl2-docker-setup)が参考になると思います．
    - WSL2でDockerを使うのは不安定なので，MacがあるならMacの方が良いかもしれません．
+   - Windowsの場合は，Docker Desktopを使わず，WSL2に直接docker-cliをインストールするのが良いです．
  - Macの場合は簡単で，[公式サイト](https://docs.docker.com/desktop/install/mac-install/)から"Docker Desktop for Mac"をダウンロードしてインストールするだけです．
    - IntelとApple Siliconを間違えないよう注意．
 
