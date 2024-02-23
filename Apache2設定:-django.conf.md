@@ -1,12 +1,50 @@
-必要なのは以下の記述のみです。
+必要なのは以下の記述のみです。(23/02/23更新：virtualhostに対応）
 ```
-WSGIScriptAlias / /home/django/A_plus_Tsukuba/A_plus_Tsukuba/wsgi.py
-WSGIPythonPath /home/django/A_plus_Tsukuba
+WSGIRestrictEmbedded On
 
-Alias /static /home/django/A_plus_Tsukuba/static
-<Directory /home/django/A_plus_Tsukuba/>
-        Require all granted
-</Directory>
+<VirtualHost *:443>
+        ServerName www.aplus-tsukuba.net
+        # WSGIPythonPath /home/django/A_plus_Tsukuba
+
+        Alias /static /home/django/A_plus_Tsukuba/static
+        <Directory /home/django/A_plus_Tsukuba/>
+                Require all granted
+        </Directory>
+
+        WSGIScriptAlias / /home/django/A_plus_Tsukuba/A_plus_Tsukuba/wsgi.py
+        WSGIDaemonProcess aplus_tsukuba python-path=/home/django/A_plus_Tsukuba
+        WSGIProcessGroup aplus_tsukuba
+
+        Alias /ads /home/django/ads
+        <Directory /home/django/ads/>
+                Require all granted
+        </Directory>
+
+        <Location /admin>
+                Require all denied
+                Require ip 130.158.0.0/16
+                Require ip 133.51.0.0/16
+        </Location>
+</VirtualHost>
+
+<VirtualHost *:443>
+        ServerName fcm.aplus-tsukuba.net
+
+        Alias /static /home/django/aplus_mobile_fcm_server/static
+        <Directory /home/django/aplus_mobile_fcm_server/>
+                Require all granted
+        </Directory>
+        WSGIScriptAlias / /home/django/aplus_mobile_fcm_server/fcm_server/wsgi.py
+        #WSGIPythonPath /home/django/aplus_mobile_fcm_server
+        WSGIDaemonProcess aplus_fcm python-path=/home/django/aplus_mobile_fcm_server
+        WSGIProcessGroup aplus_fcm
+
+        <Location /admin>
+                Require all denied
+                Require ip 130.158.0.0/16
+                Require ip 133.51.0.0/16
+        </Location>
+</VirtualHost>
 ```
 この場合の静的ファイルの読み出しに必要な設定は、
 ```python
