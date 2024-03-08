@@ -27,7 +27,7 @@ Review APIは筑波大生向けのサービスを開発している方向けの�
 パラメータ：（他のパラメータは全て無視されます）
  - `SUBCODE`: 科目コードを指定します。大文字小文字を区別しません。
 
-例：**あとでローカルホストじゃなくする**
+例：
 ```sh
 $ curl -s -H "User-Agent: HogeHogeApp" https://www.aplus-tsukuba.net/api/subject/GC12701/scores | jq
 {
