@@ -20,11 +20,6 @@ WSGIRestrictEmbedded On
                 Require all granted
         </Directory>
 
-        <Location /admin>
-                Require all denied
-                Require ip 130.158.0.0/16
-                Require ip 133.51.0.0/16
-        </Location>
 </VirtualHost>
 
 <VirtualHost *:443>
